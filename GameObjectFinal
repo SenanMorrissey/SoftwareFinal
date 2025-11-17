@@ -1,0 +1,52 @@
+package SoftwareProject;
+
+import java.io.Serializable;
+
+public class GameObject implements Serializable
+{
+	
+	private String name;
+	private int health;
+	private int x;
+	private int y;
+	
+	public GameObject(String name, int health, int x, int y)
+	{
+		this.name = name;
+		this.health = health;
+		this.x = x;
+		this.y = y;
+	}
+	
+	public String getName()
+	{
+		return name;
+	}
+	
+	public int getHealth()
+	{
+		return health;
+	}
+	
+	public int getX()
+	{
+		return x;
+	}
+	
+	public int getY()
+	{
+		return y;
+	}
+	
+	public void move(int newX, int newY)
+	{
+		this.x = newX;
+		this.y = newY;
+	}
+	
+	@Override
+	public String toString()
+	{
+		return name + "HP = " + health + ", X = " + x + ", Y = " + y;
+	}
+}
