@@ -1,0 +1,33 @@
+package SoftwareProject;
+
+public class Main
+{
+	public static void main(String[] args)
+	{
+		GameManager gm = GameManager.getInstance();
+		
+		if (gm.getObjects().isEmpty())
+		{
+			System.out.println("No on=bjects found, creating new ones...");
+			
+			GameObject player = new GameObject("Player",  100, 0, 0);
+			GameObject enemy = new GameObject("Enemy", 50, 5, 3);
+			
+			gm.addObject(player);
+			gm.addObject(enemy);
+		}
+		else
+		{
+			System.out.println("Loaded existing game objects.");
+		}
+		
+		gm.printAllObjects();
+		
+		if (!gm.getObjects().isEmpty())
+		{
+			gm.getObjects().get(0).move(10, 10);
+		}
+		
+		gm.saveGame();
+	}
+}
